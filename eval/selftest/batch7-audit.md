@@ -21,7 +21,7 @@ tags: [whygraph, eval, independent-tests]
 
 **Why it matters**
 
-- Requests may cover a subset of the sample. B7-42, the README and ADR 0012 define that rule. [verified]
+- Requests may cover a subset of the sample. B7-42, the README and the ticket-record design define that rule. [verified]
 - Data checks read committed inputs separately from invented fixtures. Changed real registry counts cannot change fixture expectations. [verified]
 
 **The catch**
@@ -65,12 +65,12 @@ tags: [whygraph, eval, independent-tests]
 
 ## Governing records and expected values
 
-- B7-42, README “Records and strata”, and ADR 0012 permit unique requests for a same-stratum subset. [verified]
+- B7-42, README “Records and strata”, and the ticket-record design permit unique requests for a same-stratum subset. [verified]
 - The registry owns `counts.requests` and `sampleCounts`. No one-request-per-sampled-ticket rule remains. [verified]
 - Request-count 119/121 cases still refuse because their own fixture declares 120 requests. [verified]
 - B7-04 and B6-23 govern earlier preservation. Batch 7 files are outside the older preservation comparison. [verified]
 - Batch 3–5 bytes use `c92205d`. Batch 6 files did not exist there and use committed `HEAD`. [verified]
-- ADR 0010 governs recorded instruction bytes. The current instruction commit is checked through Git. [verified]
+- the instruction-history design governs recorded instruction bytes. The current instruction commit is checked through Git. [verified]
 - No `decided:` or `premise:` tag governs the edited fixture helpers. No production or decision record changed. [verified]
 - Fleet memory is unavailable. The brief forbids delegation; source history and decision records were read locally. [verified]
 
@@ -181,9 +181,9 @@ TMPDIR=/mnt/ssd/tmp systemd-run --user --scope -q -p MemoryMax=6G -p CPUQuota=40
 
 ## Governing decisions
 
-- ADR 0011 defines host ownership, stream framing, canonical roots, socket isolation and persistent attempt reservations. [verified]
+- the closed-store design defines host ownership, stream framing, canonical roots, socket isolation and persistent attempt reservations. [verified]
 - `eval/README.md`, “Batch 7, fixed before its first run”, defines the closed two-attempt budget. [verified]
-- The same section and ADR 0011 preserve the earlier invalid-then-timeout ladders. [verified]
+- The same section and the closed-store design preserve the earlier invalid-then-timeout ladders. [verified]
 - `eval/README.md`, “Batch 5”, defines invalid retry, timeout retry, archival and unscored handling. [verified]
 - `attemptDecision` has `decided:` tags for both rules. No governing decision or implementation changed. [verified]
 
@@ -265,7 +265,7 @@ TMPDIR=/mnt/ssd/tmp systemd-run --user --scope -q -p MemoryMax=6G -p CPUQuota=40
 | B7-69 | All/cited/uncited rates and every paired mean/interval are known by construction; missing pairs remain unpaired. |
 | B7-70 | Quadrants, needed-ticket visibility, absolute client paths, separate control rates, unscored sensitivity, tokens and cost are counted. |
 | B7-71 | The overlapping-range and symbol proof compares every byte outside decision sections, including de-duplicated terms. |
-| B7-72 | Real generated script reads/edits source and invokes carry symbol/range, why, impact and search in every condition from nested cwd. Expected answers use direct CLI and ADR 0011 section replacement. |
+| B7-72 | Real generated script reads/edits source and invokes carry symbol/range, why, impact and search in every condition from nested cwd. Expected answers use direct CLI and the closed-store design section replacement. |
 | B7-73 | A live local TCP listener answers the outer agent namespace and refuses the generated shell. |
 | B7-74 | A mounted synthetic identity marker is readable in the outer namespace. The generated shell returns exact missing-file bytes, empty stdout and status 1. |
 | B7-75 | NUL/non-UTF-8 input, binary stdout/stderr, status 37, pipe pressure, readiness-delayed stdin, and the 1 MiB head-before-cat case preserve bytes without a crossed-pipe deadlock. |
@@ -347,7 +347,7 @@ TMPDIR=/mnt/ssd/tmp systemd-run --user --scope -q -p MemoryMax=6G -p CPUQuota=40
 | Eight original B7-12 usage cases | The implementation fixes now return direct CLI diagnostics. Current full-run cases pass. |
 | Original B7-11/B7-19 generated shell | Its missing live launcher is restored. Original expectations remain; the current full-run case passes. |
 | Four retry sensitivity assertions | A real successful stub pair replaces an undefined unpaired comparison; all 57 retry cases pass. |
-| B7-72 and B7-82 | Fixtures own a Git root. Carry ranges fit the source file. Nolink keeps impact full under ADR 0011. |
+| B7-72 and B7-82 | Fixtures own a Git root. Carry ranges fit the source file. Nolink keeps impact full under the closed-store design. |
 | B7-78 shell loss | The invented stream now records the actual tool reply, so the real classifier can see transport failure. |
 | B7-79 startup refusal | A duplicate live listener replaces an errno assumption absent from the contract. |
 | B7-76 and survival plant | Corrected process scope and descriptor ownership pass focused checks. Final timeout PID assertion remains red; cause unresolved. |
@@ -368,7 +368,7 @@ TMPDIR=/mnt/ssd/tmp systemd-run --user --scope -q -p MemoryMax=6G -p CPUQuota=40
 - The failed timeout attempt does not reach the later-write assertion; focused timeout attempts reach it and pass. [verified]
 - Relative work roots and Unix socket path limits remain unspecified; existing short work aliases fit the host limit. [verified]
 - Smoke ledger JSON remains undocumented; existing admission fixtures stay unchanged. [verified]
-- B7-34 retains ADR 0012's per-list request minimum and its existing cases. [verified]
+- B7-34 retains the ticket-record design's per-list request minimum and its existing cases. [verified]
 
 ## Retained evidence and ownership
 
@@ -639,8 +639,8 @@ TMPDIR=/mnt/ssd/tmp systemd-run --user --scope -q -p MemoryMax=6G -p CPUQuota=40
 
 ## Bounded paths and real-plan rehearsal, 2026-11-16
 
-This extension covers B7-94 through B7-116 at `70857dc`. ADR 0011 governs
-confinement and attempts. ADR 0013 governs path bounds and rehearsal results.
+This extension covers B7-94 through B7-116 at `70857dc`. The closed-store design governs
+confinement and attempts. The rehearsal design governs path bounds and rehearsal results.
 The test author changes only `eval/selftest/`. No trial, hosted agent, install,
 push, delegation, or new worktree runs.
 
@@ -896,7 +896,7 @@ The parent owns the full gates.
   Evidence: `test-results/startup-focused-YhgfGk/focused-results.json`.
 - B7-122: A fake agent times out through the actual closedAttempt path.
   The metadata has `status: error` and `timed_out: true`, but no reason.
-  The item requires an explicit timeout cause. Keep ADR 0011's agent-end
+  The item requires an explicit timeout cause. Keep the closed-store design's agent-end
   classification and add its cause. Evidence:
   `test-results/startup-focused-xBeFN8/focused-results.json`.
 
@@ -1032,7 +1032,7 @@ Read `git show HEAD` at `e1f4ae2b06d8514ee2c700e716a0e518666cdc07`
 before editing. That commit amends B7-121: private-root and executable-file
 refusals protect new binds only. An input already inside a mounted system
 folder adds no bind. A non-regular target still refuses anywhere.
-ADR 0011's file-only confinement rule stays in force.
+The closed-store design's file-only confinement rule stays in force.
 
 The former internal executable-target refusal case now asserts startup
 status 0 and exactly `[]` mount arguments. Its name states the amended

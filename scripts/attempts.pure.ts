@@ -16,7 +16,7 @@ export type AttemptAction =
 
 /** The batch's recorded rule decides whether another attempt can start.
  * owns: [[whygraph-attempt-budget]]
- * decided: Closed cells reserve at most two attempts across restarts because ADR 0011 fixes the attempt budget.
+ * decided: Closed cells reserve at most two attempts across restarts because the closed-store design fixes the attempt budget.
  * decided: Open-store opencode retains its two successive retry ladders because batches 5 and 6 keep their recorded behavior.
  */
 export function attemptDecision(rule: AttemptRule, ledger: readonly Entry[]): AttemptAction {
@@ -49,7 +49,7 @@ export function attemptDecision(rule: AttemptRule, ledger: readonly Entry[]): At
 
 /** The breaches of a closed attempt: the open-store hits without the paths in the confinement's private /tmp.
  * owns: [[whygraph-closed-breach-rule]]
- * decided: A file-tool or patch path inside the closed confinement's private /tmp is no isolation breach because that fresh tmpfs has no bind under it and cannot reach the host (ADR 0011, ruling of 2026-11-17 before any batch 7 result; B7-184 checks the mount).
+ * decided: A file-tool or patch path inside the closed confinement's private /tmp is no isolation breach because that fresh tmpfs has no bind under it and cannot reach the host (B7-184 checks the mount).
  */
 export function closedBreaches(hits: readonly string[]): string[] {
   return hits.filter(hit => {

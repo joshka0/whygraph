@@ -1,5 +1,5 @@
 /** module: [[whygraph-trial-design]]
- * Independent batch 6 cases from batch6-failures.md, README and ADR 0008.
+ * Independent batch 6 cases from batch6-failures.md, and README.
  * Production scripts are copied as bytes and called through public boundaries.
  */
 import assert from 'node:assert/strict';
@@ -218,7 +218,7 @@ export async function batch6Checks({tasks,scoreRun}) {
     verifyPlan(node(join(at,'run.mjs'),['--plan','--only',allIds.join(','),'--repeats','3']),done);
   });
   for(const condition of ['none','unknown'])add(`B6-25 rejects explicit ${condition} in plan`,()=>{const at=fixture('bad-condition');const r=node(join(at,'run.mjs'),['--plan','--only',t.id,'--conditions',condition]);assert.notEqual(r.status,0);assert.match(r.stderr,new RegExp(condition));});
-  add('B6-26 launcher and recorded skill/rule bytes match batch 5 baseline (ADR 0010)',async()=>{
+  add('B6-26 launcher and recorded skill/rule bytes match batch 5 baseline',async()=>{
     const {b7}=await import('./batch7-support.mjs');
     await b7.recordedInputs(root,6);
   });

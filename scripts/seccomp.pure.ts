@@ -10,7 +10,7 @@ const PTRACE = 101, PROCESS_VM_READV = 310, PROCESS_VM_WRITEV = 311;
 
 /** The classic BPF program that bwrap loads with --seccomp: x86-64 only, EPERM for the three calls that read another process.
  * owns: [[whygraph-closed-seccomp]]
- * decided: ptrace, process_vm_readv and process_vm_writev fail with EPERM in closed namespaces because the operator ruled on 2026-11-17 that no tool may run against the whygraph client (ADR 0011).
+ * decided: ptrace, process_vm_readv and process_vm_writev fail with EPERM in closed namespaces because the operator ruled on 2026-11-17 that no tool may run against the whygraph client.
  * decided: A call with the x32 bit fails too because x32 numbers reach the same kernel calls under other numbers.
  */
 export function ptraceDenyFilter(): Uint8Array {

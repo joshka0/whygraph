@@ -1,13 +1,13 @@
-/** Removal audit (X1-X8, ADR 0009; expectations from 42ab13f).
+/** Removal audit (X1-X8, the removed search options; expectations from 42ab13f).
  * X1: fixture and ripgrep searches compare stdout/stderr bytes for three queries each.
  *     X1 ripgrep is an explicit named skip if WHYGRAPH_EVAL_WORK/_ripgrep/store
  *     (default /var/tmp/whygraph-eval) is absent. It is never rebuilt or written.
  * X2: value, missing value, repeated --at, and carry/why/impact reject with exact
  *     status/error/usage; file/store guards, model trace and tool traps prove no IO.
  * X3: removed modules/imports absent; the manifest and lockfile hold the base dependencies,
- *     with memod moved to the vendored runtime tarball (ADR 0014) and nothing else added.
+ *     with memod moved to the vendored runtime tarball and nothing else added.
  * X4: help/README/bin/recipes and every current skill omit removed instructions.
- *     ADR 0010 pins earlier batches' instructions in history, not the working tree.
+ *     the instruction-history design pins earlier batches' instructions in history, not the working tree.
  * X5: why/impact/symbol carry/range carry match baseline bytes; recipe bytes,
  *     logical stored nodes/edges (including vectors) and indexes match baseline.
  * X6: all former settings, an eight-candidate answer and a reachable HTTP listener;
@@ -141,7 +141,7 @@ contract('X3', 'removed modules have no imports or exclusive dependencies', 'emp
     const imports = [...read(file).matchAll(/(?:\bfrom\s*|\bimport\s*(?:\(\s*)?|\brequire\s*\(\s*)["']([^"']+)["']/g)].map(m => m[1]);
     for (const specifier of imports) assert.doesNotMatch(specifier, /(?:^|\/)rerank(?:\.pure)?(?:\.[a-z]+)?$/, `${file}: removed import ${specifier}`);
   }
-  // The old reranker had no package of its own, so the base set stays. ADR 0014 then moves
+  // The old reranker had no package of its own, so the base set stays. The memod distribution design then moves
   // memod from a local git checkout to the vendored tarball, as a runtime dependency.
   const vendored = 'file:vendor/memod-0.2.0.tgz';
   const before = JSON.parse(base('package.json')), after = JSON.parse(read(join(h.subject, 'package.json')));
@@ -151,7 +151,7 @@ contract('X3', 'removed modules have no imports or exclusive dependencies', 'emp
     dependencies: { '@huggingface/transformers': before.dependencies['@huggingface/transformers'], memod: vendored },
     devDependencies: baseDev,
   };
-  assert.deepEqual(declared(after), intended, 'manifest dependencies: base set, memod vendored (ADR 0014), nothing added');
+  assert.deepEqual(declared(after), intended, 'manifest dependencies: base set, memod vendored, nothing added');
   const packed = h.ok(h.command('tar', ['-xOzf', join(h.subject, vendored.slice('file:'.length)), 'package/package.json'], h.subject));
   assert.deepEqual((({ name, version }) => ({ name, version }))(JSON.parse(packed)), { name: 'memod', version: '0.2.0' }, 'vendored tarball is memod 0.2.0');
   const lock = read(join(h.subject, 'pnpm-lock.yaml')), baseLock = base('pnpm-lock.yaml');

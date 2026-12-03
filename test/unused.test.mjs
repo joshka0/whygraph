@@ -1,4 +1,4 @@
-/** Contracts U1-U9 from failures.md and ADR 0007; product internals stay opaque. */
+/** Contracts U1-U9 from failures.md and the reduced-graph design; product internals stay opaque. */
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readlinkSync } from 'node:fs';

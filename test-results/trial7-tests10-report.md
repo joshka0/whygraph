@@ -34,11 +34,11 @@ contract and do not change the checker.
   refusal accounting from dispatched failures and require local client limits.
 - Amended B7-62 and B7-150, dated 2026-11-16, use the five fixed probe
   verdicts and count literal mentions and raw refusals as observations.
-- ADR 0011, **Refused requests** and **Evidence for closed access**, both
+- the closed-store design, **Refused requests** and **Evidence for closed access**, both
   dated 2026-11-16, records those rulings. Its attempt ownership and retry
   rules still govern the real service, shell launcher and settlement checks.
-- ADR 0010 keeps recorded instruction bytes and earlier batches frozen.
-  ADR 0013 permits a scripted executable through the real closed runtime.
+- the instruction-history design keeps recorded instruction bytes and earlier batches frozen.
+  the rehearsal design permits a scripted executable through the real closed runtime.
 - The existing test exports own their existing memod topics. The new export
   owns `whygraph-batch7-refusal-selftest`. `memod topics` ran before naming it.
 
@@ -260,8 +260,8 @@ An intermediate extra directory level failed the existing 107-byte socket
 limit. The final flat root fits the limit and passes. No product guard was
 changed. The original launcher case also passes 1/1 after the fixture fix.
 
-Governing records are B7-79, B7-148, ADR 0011's attempt ownership and startup
-failure rules, and ADR 0013's bounded unique work paths. The existing memod
+Governing records are B7-79, B7-148, the closed-store design's attempt ownership and startup
+failure rules, and the rehearsal design's bounded unique work paths. The existing memod
 owners remain unchanged. No public product contract, schema or boundary
 changed. No ADR change is needed for this local test-fixture correction.
 

@@ -6,7 +6,7 @@ import {join} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {b7 as h} from './batch7-support.mjs';
 const conditions=['stub','graph','graph-nolink','graph-nosearch','graph-noterms','graph-norule'];
-/** ADR 0010, ADR 0012 and B7 input/plan contracts.
+/** B7 input/plan contracts.
  * owns: [[whygraph-batch7-input-selftest]]
  */
 export async function batch7DataChecks({scratch,scoreRun}){

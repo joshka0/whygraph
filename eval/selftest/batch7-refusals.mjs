@@ -1,5 +1,5 @@
 /** module: [[whygraph-trial-design]]
- * ADR 0011 (2026-11-17), B7-187/192: authenticate frame fixtures; raw agent probes use node and keep missing-token refusals.
+ * 2026-11-17, B7-187/192: authenticate frame fixtures; raw agent probes use node and keep missing-token refusals.
  * Independent contracts from B7-134 through B7-167 and amended B7-13/62/63/80.
  */
 import assert from 'node:assert/strict';

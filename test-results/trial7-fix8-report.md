@@ -25,7 +25,7 @@ closed-store PASS line includes raw refusals in observed agent attempts.
 
 B7-13, B7-63 and B7-80 carry dated amendments for the parent's ruling.
 B7-134 through B7-152 specify the independent author's failure cases.
-ADR 0011 records the rule and measured cause. `eval/README.md` has no old
+The closed-store design records the rule and measured cause. `eval/README.md` has no old
 frame-failure rule to replace; its dispatched-failure rule remains correct.
 
 ## Evidence for client limits and launcher access
@@ -74,13 +74,13 @@ parent's measured incident; no archived evidence was changed.
 - The brief's eight rulings govern refusal classification, metadata, client
   usage, launcher isolation, incomplete connections, smoke accounting and
   frozen batches. This change implements them without sender detection.
-- ADR 0011 governs service isolation, reply bytes, direct receipts, launcher
+- the closed-store design governs service isolation, reply bytes, direct receipts, launcher
   ownership and the two-attempt budget. The dated refusal section replaces
   its old oversized-client unavailable rule. Dispatched failures retain
   empty stdout, constant unavailable stderr and exit 70.
-- ADR 0010 freezes earlier instruction bytes and the shared launcher.
-  ADR 0013 retains mount boundaries, path limits and work evidence. Neither
-  record changes. ADR 0012 governs ticket content and has no bearing on
+- the instruction-history design freezes earlier instruction bytes and the shared launcher.
+  the rehearsal design retains mount boundaries, path limits and work evidence. Neither
+  record changes. The ticket-record design governs ticket content and has no bearing on
   transport refusal classification; ticket content stays unchanged.
 - B7-12 and B7-80 govern diagnostic bytes and streams. The explicit brief
   item 4 supersedes B7-80's old oversized-client outcome, so that failure-list
@@ -222,7 +222,7 @@ file, fingerprint, client mode or mount boundary changes.
 B7-62 and its part-1 cross-reference B7-150 are amended with the date and
 `parent's ruling`. B7-153 through B7-167 give the independent failure cases,
 including all four archived commands and actual exposures for every kind.
-ADR 0011 records why agent output has no access verdict. The transport
+The closed-store design records why agent output has no access verdict. The transport
 ownership and proof records identified in part 1 still govern this change.
 The five-probe updates strengthen that contract; no formal model changes.
 
@@ -309,7 +309,7 @@ This is manual evidence, not an authored test suite or trial cell.
   for service/launcher-unavailable text. This is availability classification,
   not a claim of successful store/code access. Agent-shaped text can also
   mislead this detector in principle. Removing it would conflict with
-  part-1 ruling 3, B7-14 and ADR 0011's lost-client rule. Work on that part
+  part-1 ruling 3, B7-14 and the closed-store design's lost-client rule. Work on that part
   stops here; it needs a separate contract for a trusted client receipt.
   None of the four archived attempts reports an unavailable real client.
 - `eval/smoke-check.mjs`, service-answered check: unchanged apart from part 1.
@@ -322,7 +322,7 @@ This is manual evidence, not an authored test suite or trial cell.
   it happened. The command-pattern part shares the broader weak premise
   that command text proves an action. Git history ties it to batch 5
   (`88ed5cf`, `2a3a3dc`); its existing checks intentionally impose that
-  policy. ADR 0013 retains the closed caller's normalization and shared
+  policy. The rehearsal design retains the closed caller's normalization and shared
   checker, while B7-132 freezes the older path. Work on changing those
   policies stops here. No shared implementation, older caller or closed
   isolation classification is bypassed. Any redesign must first separate
@@ -403,7 +403,7 @@ Part 1's retained evidence remains available. No data was deleted.
 
 Date: 2026-11-16. Independent tests: `1890e91`.
 The parent authorized this focused fix after two independent cases failed.
-B7-148 and amended B7-63 already require unknown events to fail. ADR 0011's
+B7-148 and amended B7-63 already require unknown events to fail. The closed-store design's
 refusal and dispatched-failure contracts still govern the row types. This
 fix changes no contract, service producer, frozen batch or test.
 

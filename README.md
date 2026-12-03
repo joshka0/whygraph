@@ -273,8 +273,7 @@ The author licenses the bundled memod package under MIT. The tarball holds
 the license text as `package/LICENSE` and names it in the `license` field
 of `package/package.json`. To read it, run
 `tar -xOzf vendor/memod-0.2.0.tgz package/LICENSE`.
-[ADR 0015](docs/adr/0015-license-the-bundled-memod-package.md) records the
-decision. whygraph has the same license: [LICENSE](LICENSE).
+whygraph has the same license: [LICENSE](LICENSE).
 
 ### Third-party tools
 
@@ -307,11 +306,9 @@ responsible for the result.
   Fable 5.2 wrote most of the changes and directed the other agents. Codex
   with GPT models wrote tests from the failure list in
   [docs/failures.md](docs/failures.md) and reviewed designs
-  ([ADR 0011](docs/adr/0011-eval-closed-store.md), line 273;
-  [eval/tickets/batch7-failures.md](eval/tickets/batch7-failures.md),
+  ([eval/tickets/batch7-failures.md](eval/tickets/batch7-failures.md),
   lines 334–433). Gemini models reviewed designs and checked this entry
-  against the contest rules ([ADR 0011](docs/adr/0011-eval-closed-store.md),
-  line 273; [eval/tickets/batch7-failures.md](eval/tickets/batch7-failures.md),
+  against the contest rules ([eval/tickets/batch7-failures.md](eval/tickets/batch7-failures.md),
   lines 431–435). Through commit `b0ecfa3` (216 commits, including 17
   merges), 41 commits carry a `Co-Authored-By` trailer (21 Claude Fable
   5.2, 20 Claude Opus 5.5) and 29 other commits carry a Claude session
@@ -805,7 +802,7 @@ written against one note, which makes the pick easier than a real request
 would; and for 12 requests no code lines were found, so only the two searches
 filled the pool.
 
-[ADR 0009](docs/adr/0009-unused-search-options-removed.md) records the fourth measurement and why search keeps the wide candidate list.
+A fourth measurement tried a hosted reranker (Cohere Rerank 5 Fast) over the same 60 requests: it cut the output from 13.6k to 3.4k characters but lowered recall from 52 to 50 and rank-1 accuracy from 48 to 41, so search keeps the wide candidate list and has no reranker.
 
 What this shows and what it does not:
 
@@ -1294,13 +1291,13 @@ store rather than merging into it.
 - The term section reads a symbol's whole span, which for a class or a large
   function is many lines; a method, a constructor or one branch is not its own
   symbol, so a narrow range a person would choose can rank a record higher than
-  the symbol's range does (ADR 0002). A term match is a candidate, not a link:
+  the symbol's range does. A term match is a candidate, not a link:
   the section prints no score and common jargon over-links.
 - The term section needs the symbol's code in the working tree. A file that is
   gone, a span that no longer fits the file, or a language whose identifiers
   the ASCII tokenizer cannot read gives one line saying so instead. The doc
   comment above the declaration is not read: on the memoryd check it ranked the
-  wanted record worse than the declaration alone (ADR 0002).
+  wanted record worse than the declaration alone.
 - `carry` takes a range, `<file>:<start>-<end>`, for a long symbol. The term
   section then reads exactly those lines, with no symbol name or file path
   added, and a range that overlaps several symbols renders one body per symbol.

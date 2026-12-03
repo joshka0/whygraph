@@ -103,7 +103,7 @@ export async function batch7RehearsalChecks({scratch,shared,scoreRun,stress=fals
    for(const [i,r]of attempts.entries()){
     assert.equal(r.value.status,'done',r.value.reason);
     const args=h.json(join(r.out,'command.json')).args,work=r.value.work,repo=join(work,'repo'),socket=join(work,'service.sock'),client=args[args.indexOf('/tools/whygraph')-1];
-    // ADR 0011 (2026-11-17), B7-192/195: a restarted fixture service gets a new run client.
+    // 2026-11-17, B7-192/195: a restarted fixture service gets a new run client.
     const assigned=api.runClient(api.closedClient(join(r.at,'live-client')),r.at);args[args.indexOf('/tools/whygraph')-1]=assigned.client;
     const service=await api.startClosedStore({condition:i?'stub':'graph',repo,store:r.store,socket,log:join(r.at,'live-service.jsonl'),token:assigned.token});
     const owner={r,work,repo,socket,client:assigned.client,service,args:args.slice(1,args.lastIndexOf('--')+1)};owners.push(owner);
@@ -153,7 +153,7 @@ export async function batch7RehearsalChecks({scratch,shared,scoreRun,stress=fals
   // repeating all sixteen services for each independent smoke corruption.
   const source=f.first.results;h.wrapped(at.at,'run.mjs','settleCell',`const [p,,options]=args,fs=await import('node:fs'),path=await import('node:path');const id=fileKey(p.id);fs.cpSync(path.join(${JSON.stringify(source)},id),path.join(options.results,id),{recursive:true});fs.mkdirSync(path.join(options.results,'_ledger'),{recursive:true});fs.copyFileSync(path.join(${JSON.stringify(source)},'_ledger',id+'.json'),path.join(options.results,'_ledger',id+'.json'));return JSON.parse(fs.readFileSync(path.join(options.results,id,'meta.json')));`);
   const r=await rehearse(at,{resultRoot});assert.notEqual(r.status,0,'a failed smoke check must fail rehearsal');assert.match(r.stderr,/rehearsal smoke-check failed/);assert.match(r.stdout,/^FAIL /m);assert.equal(h.json(join(r.results,'measurement.json')).success,false);});
- // ADR 0011 (2026-11-17), B7-188/190: the isolated transport needs the list and filter.
+ // 2026-11-17, B7-188/190: the isolated transport needs the list and filter.
  add('B7-115 transport imports without registry and retains exact unavailable product-format guard',async()=>{
   const at=join(root,'isolated-transport');mkdirSync(join(at,'eval'),{recursive:true});for(const f of ['closed-store.mjs','closed-client.c','closed-shell.json'])cpSync(join(h.root,'eval',f),join(at,'eval',f));for(const f of ['src','recipes','node_modules','scripts'])symlinkSync(join(h.root,f),join(at,f),'dir');
   const module=await import(pathToFileURL(join(at,'eval/closed-store.mjs')).href);assert.equal(typeof module.closedWorkRoot,'function');assert.equal(typeof module.execBudget,'function');assert.equal(typeof module.filesystemPath,'function');assert.equal(existsSync(join(at,'eval/registry.mjs')),false);

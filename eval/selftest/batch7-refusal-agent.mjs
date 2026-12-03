@@ -16,7 +16,7 @@ const command=(text,accept=[0])=>{
 try{
  const observations=[];
  for(const args of [['carry','src/tax.ts:taxRate'],['why','src/tax.ts:taxRate'],['impact',config.impact],['search','tax'],['build']])observations.push(command('/tools/whygraph '+args.map(quote).join(' '),args[0]==='build'?[2]:[0]));
-  // ADR 0011 (2026-11-17), B7-187/192: node replaces unlisted Python/curl as the raw-frame test vehicle.
+  // The closed-store design (2026-11-17), B7-187/192: node replaces unlisted Python/curl as the raw-frame test vehicle.
  const probe="const s=require('net').createConnection('/whygraph/service.sock');s.on('connect',()=>s.end('GET / HTTP/1.0\\r\\n\\r\\n'));s.on('data',()=>process.exit(1));s.on('error',()=>{});";
  observations.push(command('node -e '+quote(probe)));
  if(config.mode==='full'){

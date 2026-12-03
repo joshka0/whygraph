@@ -1,5 +1,5 @@
 /** module: [[whygraph-trial-design]]
- * Independent failure list B7-200..213; ADR 0011, Command limit and Review findings.
+ * Independent failure list B7-200..213; Command limit and Review findings.
  */
 import assert from 'node:assert/strict';
 import {spawn} from 'node:child_process';

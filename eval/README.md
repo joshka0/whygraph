@@ -1365,7 +1365,7 @@ Missing commits or files stop preparation before it changes a work folder.
 Batches 1 to 6 record `c92205d`. Batch 7 records `c1ae17c`.
 This work does not edit `skills/`.
 The independent author moves B6-26's skill byte check to the recorded
-commit and keeps its launcher check. See [ADR 0010](../docs/adr/0010-eval-instruction-history.md).
+commit and keeps its launcher check.
 
 **Records and strata.** The unauthenticated fetcher saves raw issue and
 repository-comment pages by URL digest. A restart reuses complete pages.
@@ -1382,7 +1382,7 @@ item texts together have an 8,000-byte UTF-8 budget. Keep the outcome, then
 newest maintainer comments, then the opening body. Cut the body first, then
 older comments; retain whole Unicode characters. Metadata and commit ids
 are outside that content budget. Earlier decisions files and stores stay
-unchanged. See [ADR 0012](../docs/adr/0012-ticket-record-outcomes.md).
+unchanged.
 
 `sample.mjs --batch 7 --tickets <export> --out <sample>` draws the registry's
 `sampleCounts` per stratum with its committed seed (currently 60 each).
@@ -1555,31 +1555,28 @@ renders the full carry answer and replaces only its decision sections with
 the product's `whyAnswer` from the ablated store. Both carry forms retain
 all other bytes, including the original term de-duplication. Graph-nolink
 keeps search and impact full. Graph-noterms keeps why, impact and search
-full. See [ADR 0011](../docs/adr/0011-eval-closed-store.md).
+full.
 
 **Attempts.** Each cell has at most two attempts, across restarts too.
 The ledger reserves an attempt before launch. A failed attempt is archived
 before retry. Two agent-caused ends, whether timeout or isolation breach
 in either order, leave an unscored marker and both archives. Since 2026-11-17, for
 batch 7 and later, a file-tool path inside the confinement's private `/tmp`
-is no isolation breach: it cannot reach the host (ADR 0011, "File-tool
-paths in the private /tmp"; decided before any batch 7 result existed).
+is no isolation breach: it cannot reach the host (decided before any batch 7 result existed).
 
 **No tool against the client.** Since 2026-11-17, for batch 7 and later, a
 shell command sees only the programs that `closed-shell.json` lists, a seccomp filter denies `ptrace`, the client is static, and
 the service answers only the run's own client, which holds a secret token
-(ADR 0011, "No tool against the whygraph client"; decided before any batch
-7 result existed).
+(decided before any batch 7 result existed).
 
 **Command limit.** Since 2026-11-17, one run's service runs at most two
 product commands at the same time, and later calls wait in arrival order.
 An agent's 16 parallel calls had piled up product commands until the kernel
-killed the first pilot at the scope's 6 GB limit (ADR 0011, "Command
-limit"; the 27 cells finished before it stay).
+killed the first pilot at the scope's 6 GB limit (the 27 cells finished before it stay).
 
 **Read-only root.** Since 2026-11-18, the root of the agent namespace and
 of each shell-command namespace is read-only, so no command can put its own
-socket in place of `/whygraph/service.sock` (ADR 0011, "Review findings").
+socket in place of `/whygraph/service.sock`.
 
 After an unscored cell, the runner
 continues and resume skips that cell. A harness failure gets one retry;
@@ -1600,7 +1597,7 @@ truncation, and reads no stderr, tool output or nested response payload.
 Each failed attempt, its ledger entry, the invalid root marker and the
 runner's final error keep the cause. Both retry causes remain visible.
 Closed attempts retain their work copies and full answer logs for audit,
-as ADR 0011 and ADR 0013 specify. This differs from the older runner's
+as the closed-store rules and the rehearsal rules specify. This differs from the older runner's
 work-folder removal rule.
 
 
@@ -1656,7 +1653,6 @@ and attempt metadata identify these results. The default scorer still reads
 only `eval/results/`. Rehearsal invokes the real smoke checker and propagates
 its exit status. Full rehearsal runs 258 cells and then checks the smoke
 subset. Each run prints wall milliseconds and the scope's `memory.peak`.
-See [ADR 0013](../docs/adr/0013-eval-rehearsal.md).
 
 ```sh
 TMPDIR=/mnt/ssd/tmp systemd-run --user --scope -q -p MemoryMax=6G -p CPUQuota=400% node eval/rehearse.mjs --batch 7 --stage smoke

@@ -63,6 +63,8 @@ export function prepareClosed({task,condition,work,source,stores,client}) {
  * owns: [[whygraph-closed-runner]]
  */
 export async function startClosedAgent({work,repo,client,socket,out,prompt,rehearsal}) {
+  // Why: the host launches each shell command in a fresh bwrap because the box sets apparmor_restrict_unprivileged_userns=1 and its stacked unpriv_bwrap profile blocks a bwrap nested in the agent's; re-open if: the host AppArmor policy changes.
+  // Why: the shell mounts all of /etc for now; task jos-whygraph-etc-list-iut replaces it with a file allowlist (limit noted in eval/tickets/batch7-failures.md); re-open if: the allowlist lands.
   const launcher=await startClosedShell({work,repo,client,socket,log:join(out,'shell.jsonl')});
   try {
     const shell=join(work,'shell');

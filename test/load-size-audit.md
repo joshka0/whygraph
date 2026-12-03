@@ -32,7 +32,7 @@
 - `src/load.pure.ts`: postconditions define byte limits, preserved rows, index order and bindings.
 - `src/store.ts`: postconditions define publication and failure cleanup.
 - ADR 0001 defines the full-text and vector indexes.
-- ADR 0006 defines record authors. ADR 0007 defines the reduced graph and fixture counts.
+- The record-author rule defines record authors. The reduced-graph rule defines the reduced graph and fixture counts.
 
 ## Coverage
 
