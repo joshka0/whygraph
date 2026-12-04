@@ -125,7 +125,7 @@ contract('RO11', 'every link to a README anchor resolves and no two README headi
   assert.doesNotMatch(read('docs/entry-check.md'), /#quickstart\b/);
 });
 
-contract('RO12', 'ADR 0014: the first command under Setup and run is the Relate-only query, with no Node, pnpm or whygraph before it', () => {
+contract('RO12', 'the first command under Setup and run is the Relate-only query, with no Node, pnpm or whygraph before it', () => {
   const { text } = section(README(), 'Setup and run');
   const code = [...text.matchAll(/^```(?:sh|bash|console|shell)\n([\s\S]*?)^```$/gm)].flatMap(m => m[1].split('\n'))
     .map(l => l.replace(/^\$ /, '').trim()).filter(l => l !== '' && !/^git clone /.test(l) && !/^cd whygraph$/.test(l));

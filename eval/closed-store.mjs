@@ -210,7 +210,7 @@ const tokenPlaceholder = Buffer.from('whygraph-client-token-placeholder-xxxxxxxx
 
 /** Give one run its own client: the shared client with the run's secret in its token field.
  * owns: [[whygraph-closed-client-token]]
- * decided: The service answers only the run's own execute-only client because the operator ruled on 2026-11-17 that no tool may talk to the service in the client's place (ADR 0011).
+ * decided: The service answers only the run's own execute-only client because the operator ruled on 2026-11-17 that no tool may talk to the service in the client's place.
  */
 export function runClient(shared, work) {
   const bytes = Buffer.from(readFileSync(shared)), at = bytes.indexOf(tokenPlaceholder);
@@ -237,7 +237,7 @@ const shellList = JSON.parse(readFileSync(new URL('./closed-shell.json', import.
 let shellMounts;
 /** The whole /usr of a shell command: the listed programs, the libraries they load and the listed folders.
  * owns: [[whygraph-closed-shell-programs]]
- * decided: A shell command gets no compiler, tracer, network client or other interpreter than the listed ones because the operator ruled on 2026-11-17 that the agent must not build or run a tool against the whygraph client (ADR 0011).
+ * decided: A shell command gets no compiler, tracer, network client or other interpreter than the listed ones because the operator ruled on 2026-11-17 that the agent must not build or run a tool against the whygraph client.
  * decided: A listed name that the host lacks stops the run because a shorter list would change what the agent can do without a record.
  */
 export function shellProgramMounts() {
@@ -372,7 +372,7 @@ export function closedConfinement({ work, repo, client, socket, network = false,
 }
 
 /** Product commands that one run's service runs at the same time.
- * decided: Two, because an agent's 16 parallel calls piled 40 product commands of about 180 MB each into the 6 GB run scope and the kernel killed the pilot on 2026-11-17 (ADR 0011, "Command limit").
+ * decided: Two, because an agent's 16 parallel calls piled 40 product commands of about 180 MB each into the 6 GB run scope and the kernel killed the pilot on 2026-11-17.
  */
 const commandLimit = 2;
 

@@ -1,7 +1,9 @@
 # Agents
 
 This repo uses memod (bundled in [vendor/memod-0.2.0.tgz](vendor/memod-0.2.0.tgz);
-the source repo is private; see [ADR 0014](docs/adr/0014-distribute-the-shop-graph.md)):
+the source repo is private and the tarball was compiled from its commit
+d0b4d689225899a458647948b680176dd83ea830; when memod changes, rebuild the
+tarball and update the lockfile):
 every exported value names the concept it owns with an `owns: [[topic]]` tag,
 and lint reports two owners of one topic. Run `node_modules/.bin/memod topics`
 before you name a topic, and reuse a topic only for an export that does the

@@ -5,10 +5,9 @@ independent reviewers from different model families. Do not delegate.
 
 ## Ground truth, read these first, in this order
 
-1. `docs/adr/0011-eval-closed-store.md`: sections "No tool against the
-   whygraph client, 2026-11-17" and "Command limit, 2026-11-17", and the
-   sections they name ("Stopped calls", "File-tool paths in the private
-   /tmp", "Ownership and attempt rules").
+1. `eval/closed-store.mjs` and `scripts/attempts.pure.ts`: the `decided:` tags
+   hold the closed-store rules (no tool against the whygraph client, command
+   limit, stopped calls, private /tmp, ownership and attempt rules).
 2. `eval/tickets/batch7-failures.md`: sections "No tool against the whygraph
    client, 2026-11-17" (B7-187 to B7-199) and "Command limit, 2026-11-17"
    (B7-200 to B7-208), each with its "Not covered" text.

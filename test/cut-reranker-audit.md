@@ -2,7 +2,7 @@
 
 ## Packaging update (2026-11-22)
 
-ADR 0014 moves memod from a local Git checkout to the vendored tarball
+The memod distribution design moves memod from a local Git checkout to the vendored tarball
 `vendor/memod-0.2.0.tgz`, as a runtime dependency. X3 now derives the
 intended dependencies from that decision and the base manifest at `42ab13f`:
 
@@ -25,7 +25,7 @@ are still caught.
 
 ## History correction (2026-11-16)
 
-The X4 and X8 checks now follow ADR 0009, ADR 0010 and the task brief.
+The X4 and X8 checks now follow the removed search options, the instruction-history design and the task brief.
 The baseline at `1b674f3` reproduced X8's `eval input inventory` failure.
 X4's skill subtest passed but still carried a TODO.
 
@@ -87,14 +87,14 @@ TMPDIR=/mnt/ssd/tmp systemd-run --user --scope -q -p MemoryMax=6G -p CPUQuota=40
 - The required suite exits 0: 235 tests, 235 pass, 0 fail, 0 TODO and 0 reported skips. S4 and S6 are excluded by the name pattern and are not counted as skips.
 - S4 and S6 belong to the parent and are excluded. No trial or hosted model ran.
 - Only the removal test, its plant runner and this audit changed. Nothing was installed or deleted. Scratch stays for inspection. No task worktree was created and nothing was pushed.
-- Source evidence: the original test commit `74d1246`, removal commit `c243073`, skill cleanup `c1ae17c`, ADR 0009 and ADR 0010. The brief forbids delegation. Fleet memory is unavailable. No connected issue or chat source is needed for this history correction; runtime error tracking does not govern these byte contracts.
+- Source evidence: the original test commit `74d1246`, removal commit `c243073`, skill cleanup `c1ae17c`, the removed search options and the instruction-history design. The brief forbids delegation. Fleet memory is unavailable. No connected issue or chat source is needed for this history correction; runtime error tracking does not govern these byte contracts.
 - The static checks guard explicit instruction and byte contracts. A normal CLI run cannot prove that all skill files omit removed instructions or that an old commit left inputs unchanged.
 
 ### Contract disagreement
 
-The executable assertions agree with the brief and ADR 0010.
+The executable assertions agree with the brief and the instruction-history design.
 `docs/failures.md` X4 still says that the skill files conflict with the
-batch-6 byte check. ADR 0010 and `c1ae17c` have resolved that clause.
+batch-6 byte check. The instruction-history design and `c1ae17c` have resolved that clause.
 The clause is stale; this test-only task leaves it unchanged.
 
 ## Original removal audit (2026-11-15)
@@ -122,7 +122,7 @@ describe that earlier tree, not the current result above.
 
 **The catch**
 
-- Both skills still name removed paths. ADR 0009 preserves their bytes for batch-6 check B6-26. [verified]
+- Both skills still name removed paths. The removal of the search options preserves their bytes for batch-6 check B6-26. [verified]
 - S4 and S6 belong to the parent. This run excludes both tests. [verified]
 - X1 explicitly skips its ripgrep subtest when that box-specific store is absent. [verified]
 - The ripgrep store is present on this box, and all three queries pass. [verified]
@@ -200,7 +200,7 @@ TMPDIR=/mnt/ssd/tmp systemd-run --user --scope -q -p MemoryMax=6G -p CPUQuota=40
 ## Contract disagreements
 
 - X4 requires current skills to omit removed paths. Both frozen files still name `--at` and `WHYGRAPH_RERANK`. [verified]
-- The expected failure names ADR 0009 and B6-26. No skill file changes in this task. [verified]
+- The expected failure names the removed search options and B6-26. No skill file changes in this task. [verified]
 - The tested executable behavior has no other disagreement with X1–X8. [verified]
 
 ## Retained scratch

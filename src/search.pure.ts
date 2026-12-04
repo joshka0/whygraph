@@ -25,7 +25,8 @@ const str = (v: unknown): string => (v === null || v === undefined ? "" : String
 /**
  * The number of records each search list ranks; the fused answer holds at most twice this many.
  * owns: [[whygraph-search]]
- * decided: each list is cut at ten rather than five because on 60 blind change requests the needed record was in the top ten of one of the three lists 52 times, against 46 for the top five, and the calling agent picks from the fused union (ADR 0003)
+ * decided: each list is cut at ten rather than five because on 60 blind change requests the needed record was in the top ten of one of the three lists 52 times, against 46 for the top five, and the calling agent picks from the fused union
+ * decided: search has no hosted reranker and no --at option because a Cohere Rerank 5 Fast trial cut output from 13.6k to 3.4k characters but dropped recall from 52 to 50 and rank-1 accuracy from 48 to 41 on 60 requests, and WHYGRAPH_RERANK went unused in batches 1 to 6; re-open if: a reranker beats wide-list picking in a real edit trial
  */
 export const LIST_SIZE = 10;
 

@@ -11,6 +11,7 @@
 //   changed the symbol's code or tags, tightest commit first, each with
 //   `symbols`, the number of symbols that commit changed in all: a commit that
 //   changed many symbols ties each of them only loosely to the record.
+// Why: commits sort tightest first (23 of 24 useful links changed 20 symbols or fewer; a 1,190-symbol commit buried useful links) rather than hiding loose links behind a cutoff; re-open if: commit symbol counts stop tracking relevance.
 // Ordered: tags, file tags, records a doc-comment tag names, records only a
 // header tag names, records linked only through commits (tightest commit
 // first, the fewest symbols any linking commit changed); ties by date with

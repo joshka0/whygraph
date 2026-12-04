@@ -35,7 +35,7 @@ function runnerState(pid){
 function burnerPids(token){return readdirSync('/proc').filter(n=>/^\d+$/.test(n)).filter(n=>{const args=procText(n,'cmdline')?.split('\0')??[];return args[0]==='/usr/bin/node'&&args.includes(token)&&args.some(a=>a.includes('Math.sqrt'));}).map(Number);}
 function ownedPids(token){return readdirSync('/proc').filter(n=>/^\d+$/.test(n)).filter(n=>{const cmdline=procText(n,'cmdline');if(cmdline===null)return false;const args=cmdline.split('\0');return args.includes('/repo/'+token+'.js')||args[0]==='/bin/bash'&&args.some(a=>a.includes(token));}).map(Number);}
 /** Host shell contracts through the generated script and live confinement.
- * ADR 0011 (2026-11-17), B7-192: fixture service and raw NUL frame use the same run token.
+ * 2026-11-17, B7-192: fixture service and raw NUL frame use the same run token.
  * owns: [[whygraph-batch7-host-selftest]]
  */
 export async function batch7HostChecks({scratch,shared,stress=false}){
@@ -125,7 +125,7 @@ export async function batch7HostChecks({scratch,shared,stress=false}){
  async function lifetime(f,mode){
   const token='host-child-'+h.hash(f.r.at).slice(0,12),script=join(f.repo,token+'.js');
   h.write(script,"const fs=require('fs');process.stdout.write('CHILD_READY\\n',()=>{fs.closeSync(1);fs.closeSync(2);});fs.watch('/repo',()=>{if(fs.existsSync('/repo/release-"+token+"'))fs.writeFileSync('/repo/late-"+token+"','survived');});setInterval(()=>{},100000);\n");
-  // ADR 0011 B7-187: node replaces unlisted setsid while retaining a real new session.
+  // B7-187: node replaces unlisted setsid while retaining a real new session.
   const detached=node(`require('child_process').spawn('/usr/bin/node',['/repo/${token}.js'],{detached:true,stdio:'inherit'}).unref()`);
   const command=`/usr/bin/node /repo/${token}.js & ${detached} & exec 1>&- 2>&-; wait`;
   const c=f.start(command,{input:null});await ready(c,'CHILD_READY\nCHILD_READY\n');const pids=ownedPids(token);assert.ok(pids.length>=2,'both children started');assert.equal(new Set(pids.map(pid=>procText(pid,'stat').slice(procText(pid,'stat').lastIndexOf(') ')+2).split(' ')[3])).size,2,'the fixture includes a separate session');

@@ -37,19 +37,11 @@ All commands ran from a fresh full-history clone with a clean `HOME` and no sepa
 
 ## Files changed since tested SHA (`b0ecfa3`)
 
-Only documentation and ADR files changed on this branch after `b0ecfa3` (no edits to `src/`, `recipes/`, `skills/`, `test/`, `vendor/`, `examples/shop.rl`, `eval/registry.json`, `eval/score.txt`, `eval/score.mjs`, or `eval/selftest/`):
+Only documentation and decision-record files changed on this branch after `b0ecfa3` (no edits to `src/`, `recipes/`, `skills/`, `test/`, `vendor/`, `examples/shop.rl`, `eval/registry.json`, `eval/score.txt`, `eval/score.mjs`, or `eval/selftest/`):
 
 - `AGENTS.md`
 - `README.md`
-- `docs/adr/0004-optional-reranker.md`
-- `docs/adr/0008-eval-ticket-registry.md`
-- `docs/adr/0009-unused-search-options-removed.md`
-- `docs/adr/0010-eval-instruction-history.md`
-- `docs/adr/0011-eval-closed-store.md`
-- `docs/adr/0012-ticket-record-outcomes.md`
-- `docs/adr/0013-eval-rehearsal.md`
-- `docs/adr/0014-distribute-the-shop-graph.md`
-- `docs/adr/0015-license-the-bundled-memod-package.md`
+- the nine decision records for the search, eval and packaging changes (since removed from the tree; Git history holds them)
 - `docs/entry-check.md`
 - `docs/failures.md`
 - `eval/README.md` (dated note appended only)

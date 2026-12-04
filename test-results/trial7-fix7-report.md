@@ -36,25 +36,25 @@ Commits before this report: `4ac3593` (failure contract), `1750407`
   and emits zero tokens. `rehearsal.json` records the exclusion; smoke-check
   reports it. This preserves the stand-in's purpose without inventing a
   successful model check. All rehearsal cells still use the shared builder.
-- Part 4: no work-folder cleanup change. ADR 0011 says work copies and answer
-  logs remain for smoke audits. ADR 0013 says results and work copies remain
+- Part 4: no work-folder cleanup change. The closed-store design says work copies and answer
+  logs remain for smoke audits. The rehearsal design says results and work copies remain
   for inspection. The generic older runner's deletion rule does not govern
   closed attempts. All 71 pre-existing UUID folders remain. Their exact
   paths are listed below, followed by this run's 17 retained work folders.
 
 ## Governing decisions and evidence
 
-- ADR 0008 fixes the registry and preserves earlier setup, task and score
+- the ticket-registry design fixes the registry and preserves earlier setup, task and score
   bytes. The registry and pass rules are unchanged.
-- ADR 0010 freezes the shared opencode launcher and loads historical
+- the instruction-history design freezes the shared opencode launcher and loads historical
   instructions. `eval/opencode.mjs`, instruction bytes and task inputs are
   unchanged. New launch glue stays in the closed runner.
-- ADR 0011 owns the closed filesystem, condition-free client, private
+- the closed-store design owns the closed filesystem, condition-free client, private
   services, shell lifecycle, store proofs, file identities, two-attempt
   budget and retained work copies. Its new dated section records resolver
   file mounts, preflight and bounded failure causes. The existing retry
   decision module and preparation receipt checks are unchanged.
-- ADR 0013 owns real-plan rehearsal with executable substitution and retained
+- the rehearsal design owns real-plan rehearsal with executable substitution and retained
   evidence. It now records the explicit preflight exclusion.
 - B7-07 through B7-19 and B7-60 through B7-63 govern confinement and smoke
   evidence. B7-48 through B7-55 govern the unchanged attempt budget.

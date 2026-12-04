@@ -1,7 +1,7 @@
 #!/usr/bin/node
 /** module: [[whygraph-trial-design]]
  * Scripted agent that leaves real authenticated search clients open, then ends its run.
- * ADR 0011 (2026-11-17), B7-192: the clients supply their private token.
+ * The closed-store design (2026-11-17), B7-192: the clients supply their private token.
  */
 import {readFileSync,writeFileSync,symlinkSync} from 'node:fs';
 import {spawn} from 'node:child_process';
@@ -9,7 +9,7 @@ const config=JSON.parse(readFileSync('/config/rehearsal.json','utf8'));
 const emit=(type,part)=>process.stdout.write(JSON.stringify({type,part})+'\n');
 try{
  const sockets=[];
- // ADR 0011 (2026-11-17), B7-192: real clients carry the private token for held calls.
+ // The closed-store design (2026-11-17), B7-192: real clients carry the private token for held calls.
  for(let i=0;i<config.count;i++){const child=spawn('/tools/whygraph',['search','HOLD-'+i],{stdio:'ignore'});sockets.push(child);}
  await new Promise(ok=>setTimeout(ok,1500));
  writeFileSync('/repo/stopped-observations.json',JSON.stringify({opened:sockets.length}));

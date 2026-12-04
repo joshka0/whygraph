@@ -1,5 +1,5 @@
 /** module: [[whygraph-trial-design]]
- * ADR 0011 (2026-11-17), B7-190: a native probe that replays the agent argv inherits its filter descriptor.
+ * The closed-store design (2026-11-17), B7-190: a native probe that replays the agent argv inherits its filter descriptor.
  * Only agent spawn is simulated. Store services, health probes, preparation,
  * archive files, and confinement commands execute unchanged.
  */

@@ -27,7 +27,7 @@ const alive=pid=>{try{process.kill(pid,0);return true;}catch{return false;}};
 async function until(what,predicate,ms=30000){const end=Date.now()+ms;while(Date.now()<end){if(predicate())return;await sleep(25);}throw new Error('timed out waiting for '+what);}
 const pidsOf=p=>existsSync(p)?h.read(p).trim().split('\n').filter(Boolean).map(Number):[];
 /** Open one raw client. It writes its bytes and then only listens. */
-// ADR 0011 (2026-11-17), B7-192: these fixture frames exercise calls after authentication.
+// 2026-11-17, B7-192: these fixture frames exercise calls after authentication.
 const fixtureTokens=new Map();
 function client(socket,bytes){
  if(bytes.length)bytes=Buffer.concat([Buffer.from(fixtureTokens.get(socket)),bytes]);
@@ -203,7 +203,7 @@ export async function batch7StoppedChecks({scratch,shared}){
   ['stopped count changed alone',/stopped calls differ from metadata/,d=>d.meta.service.stopped++],
   ['stopped count lowered alone',/stopped calls differ from metadata/,d=>d.meta.service.stopped--],
   ['stopped field removed',/stopped calls differ from metadata/,d=>delete d.meta.service.stopped],
-  // ADR 0011 B7-197: exact event fields reject this row before argument-type validation.
+  // B7-197: exact event fields reject this row before argument-type validation.
   ['stopped row without args',/service log event with extra fields/,d=>delete d.events.find(r=>r.event==='stopped').args],
   ['stopped args not an array',/invalid service log event/,d=>d.events.find(r=>r.event==='stopped').args='search'],
   ['stopped arg not a string',/invalid service log event/,d=>d.events.find(r=>r.event==='stopped').args=['search',7]],

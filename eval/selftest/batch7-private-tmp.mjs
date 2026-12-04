@@ -1,5 +1,5 @@
 /** module: [[whygraph-trial-design]]
- * ADR 0011 (2026-11-17), B7-192: the mount fixture service uses its client token.
+ * 2026-11-17, B7-192: the mount fixture service uses its client token.
  * Independent contracts B7-178 through B7-186: private tmpfs paths.
  */
 import assert from 'node:assert/strict';
@@ -78,7 +78,7 @@ export async function batch7PrivateTmpChecks({scratch,shared}){
  add('B7-178 all five archived tools.json files have no closed breach',()=>archived());
  add('B7-178 archived fixture is red with the old runner rule at 0af356e',async()=>{
   const at=fresh('old-rule'),path=join(at,'eval/closed-run.mjs');h.write(path,h.ok(h.command('git',['show','0af356e:eval/closed-run.mjs'])));
-  // ADR 0011 B7-191/192: a historical runner needs its historical transport, before tokens.
+  // B7-191/192: a historical runner needs its historical transport, before tokens.
   for(const name of ['closed-store.mjs','closed-client.c'])h.write(join(at,'eval',name),h.ok(h.command('git',['show','0af356e:eval/'+name])));
   // Exercise the old runner itself with an archived native tool stream, below.
   const n=evidence()[0],tools=h.json(join(archive(),'_attempts',n,'tools.json'));

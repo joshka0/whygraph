@@ -188,7 +188,7 @@ cell and rehearsal commands in the brief's 6 GiB, 400% CPU scope.
 - B7-107: Break a smoke-check receipt, manifest, service answer or ledger after cells finish. Expected: smoke-check exits nonzero and rehearsal propagates failure; a done cell alone never establishes rehearsal success.
 - B7-108: Inspect the stand-in event stream and score the real result folder. Expected: existing opencodeSession extracts actual read, shell and edit events; tokens and cost are zero; controls pass their committed diff rules; no scorer change and no hosted model call.
 - B7-109: Add an unsupported control task or change a control fixture's expected source. Expected: refusal before cells start, naming the missing or mismatched edit; no generic comment that merely tricks the scorer.
-- B7-110: Interrupt rehearsal or make the second attempt fail. Expected: ADR 0011 reservations, retry count, archives and failure classifications remain unchanged; all evidence stays outside eval/results.
+- B7-110: Interrupt rehearsal or make the second attempt fail. Expected: the closed-store design reservations, retry count, archives and failure classifications remain unchanged; all evidence stays outside eval/results.
 - B7-111: Change a prepared store between rehearsals. Expected: the real receipt check refuses; rehearsal never builds a substitute store or weakens health checks.
 - B7-112: Put a symlink in the rehearsal root that points at trial evidence or a trial result in a symlinked child. Expected: refusal before writing or following that child. No traversal cycle can hide a trial result.
 - B7-113: Use the source target as an impact record, or omit a command. Expected: the stand-in rejects the nonzero diagnostic; it never treats a diagnostic as a successful step. Carry and why use the task source, search uses that target text, impact uses the task's record or governed ticket. A plain control without a record uses the live health probe's decision ID.
@@ -213,7 +213,7 @@ a time. `eval/preflight.mjs --batch 7` runs only the real preflight.
 - B7-121: Compare every condition's resolver mount arguments on the same host. Expected: identical sources, destinations and read-only permissions. A resolver dependency that needs a new bind and lies under the work root, tool checkout, identity home, `/proc`, `/dev` or `/tmp`, or is executable, refuses before agent launch; a non-regular target refuses wherever it lies. A target inside an already mounted system folder adds no bind, so its mode and place refuse nothing (parent's ruling of 2026-11-16: a refusal there would protect nothing). No store, tool code or other service gains a readable or executable route.
 - B7-122: The agent emits `error.name` and `error.data.message` with nonzero exit and no completed step. Expected: attempt metadata, its ledger record, the invalid root marker and the final runner message include the bounded name, message and exit status. An event using `error.message` or `part.message` keeps its cause too. A missing event still yields an explicit exit, signal, timeout or missing-completion cause. No empty reason.
 - B7-123: Error data includes the full prompt, one prompt line, extra file/response contents, or a very long multiline message. Expected: reason is at most 1,024 characters, redacts prompt text before truncation, uses only the first message line and named error fields, and never copies stderr, event payloads, tool outputs or file contents. Full event evidence stays in its existing record.
-- B7-124: Two closed attempts fail for different harness causes. Expected: both archives and ledger entries retain their own causes; the invalid root marker and thrown runner message preserve those causes. Retry limits and classifications remain ADR 0011's.
+- B7-124: Two closed attempts fail for different harness causes. Expected: both archives and ledger entries retain their own causes; the invalid root marker and thrown runner message preserve those causes. Retry limits and classifications remain the closed-store design's.
 - B7-125: A run has at least one pending closed-store cell. Expected: exactly one preflight finishes before the first reservation or cell launch. It uses the cell's launch builder, executable, model, arguments, environment, mounts and live shell/store socket layout, in a fresh empty repo with the fixed no-tool prompt. It does not use a task template or store.
 - B7-126: Preflight fails spawn, agent completion, parsing, timeout, model access or service setup. Expected: nonzero runner exit and a bounded cause; zero cells started, zero cell results, zero ledger entries, zero attempt archives. Its command, events, exit, token totals and wall time remain under `_preflight/<UUID>/`, outside cell enumeration.
 - B7-127: Preflight exits 0 with zero tokens, the wrong word, an error event, an incomplete step, or a tool call. Expected: preflight fails before any cell. It passes only on a successful stop, exit 0, positive tokens, exactly `ok` after whitespace trimming, and no tool use.
@@ -222,7 +222,7 @@ a time. `eval/preflight.mjs --batch 7` runs only the real preflight.
 - B7-130: Run `node eval/preflight.mjs --batch 7`. Expected: one real preflight and exit; no trial cell, task preparation, ledger entry, cell result or attempt archive. An earlier batch or unsupported CLI option refuses before launch.
 - B7-131: Rehearse batch 7 smoke. Expected: no preflight or hosted call; the stand-in has zero tokens and no model connection to prove. The rehearsal marker records that exclusion and smoke-check reports it explicitly. All 16 cells and the existing smoke checks still pass.
 - B7-132: Plan a batch 5 id and a batch 6 id, compare the shared launcher and frozen directories with ec76408, and score existing evidence. Expected: unchanged plan stdout/stderr, setup bytes, old report bytes, task/input bytes and opencode launcher bytes. No new preflight or failure formatting changes apply to these batches.
-- B7-133: Complete, fail, archive or rehearse a closed attempt. Expected: ADR 0011 and ADR 0013 still retain its UUID work copy and answer logs for audit; both services close. Existing work folders are not removed. Preflight scratch and records also stay available and are named in the author report.
+- B7-133: Complete, fail, archive or rehearse a closed attempt. Expected: the closed-store design and the rehearsal design still retain its UUID work copy and answer logs for audit; both services close. Existing work folders are not removed. Preflight scratch and records also stay available and are named in the author report.
 
 
 ## Refused service requests, 2026-11-16
@@ -284,7 +284,7 @@ exposed executable. No store bytes or fingerprints change.
 ## Calls stopped with their run, 2026-11-17
 
 Ruling of the code author (`sandpiper-whygraph`), confirmed by the
-coordinator `rowan-joshka-main` on 2026-11-17 and recorded in ADR 0011: a
+coordinator `rowan-joshka-main` on 2026-11-17 and recorded in the closed-store design: a
 call that the run's own stop cuts is a stopped call, not a service failure. In the sixth smoke, the
 first attempt of `zustand7-conflict-zs-13__graph-nolink__r1` timed out while
 the agent's own socket program held eight `search` calls open. The runner
@@ -409,7 +409,7 @@ ids. The service started one product command per call and kept each one
 after its client had gone: 40 `node` commands and 32 `relate` queries were
 alive at the kill. Evidence: `eval/results/_pilot-archive/1-scope-oom-kill`
 (the storm is the last `start` row of the graph-nosearch cell's
-`shell.jsonl`). Rule (ADR 0011, "Command limit"): one service runs at most
+`shell.jsonl`). Rule: one service runs at most
 two product commands at the same time; later calls wait in arrival order.
 
 The following cases belong to an independent test author from Codex or agy.
@@ -431,8 +431,8 @@ Plants that the cases must catch: the limit removed; the limit raised to 16; the
 ## Review findings, 2026-11-18
 
 Source: the reviews of Codex `gpt-6.2-astra` and Gemini Carbon
-(`test-results/scratch/review-astra/`, `test-results/scratch/review-carbon/`;
-ADR 0011, "Review findings"). The repro files there are the starting point
+(`test-results/scratch/review-astra/`, `test-results/scratch/review-carbon/`).
+The repro files there are the starting point
 of the cases; a case must use the real launcher and the real agent
 confinement, not a hand-built `bwrap` line.
 

@@ -18,7 +18,10 @@ export interface DecisionRecord {
   /** `YYYY-MM-DD`, or null when the source states no date. */
   readonly date: string | null;
   readonly status: string | null;
-  /** Who decided it, as the source states it; null when the source states none. */
+  /**
+   * Who decided it, as the source states it; null when the source states none.
+   * Why: a plain string, not a Person node, to avoid identity and merge rules; the author is personal data and is never indexed for search; re-open if: queries must join one person's records across spellings.
+   */
   readonly author: string | null;
   /** Where the record lives: a path or a reference. Null means the decisions file itself. */
   readonly source: string | null;
