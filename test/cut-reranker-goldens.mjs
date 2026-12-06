@@ -14,7 +14,7 @@ const scratchRoot = join(root, 'test-results'); mkdirSync(scratchRoot, { recursi
 const scratch = mkdtempSync(join(scratchRoot, 'cut-goldens-'));
 const subject = join(scratch, 'baseline'); mkdirSync(subject);
 const env = { ...process.env, RELATE_TELEMETRY: '0', DO_NOT_TRACK: '1',
-  PATH: `${root}/node_modules/.bin:${process.env.HOME}/.npm-global/bin:${process.env.HOME}/.local/share/mise/installs/pnpm/12.11.2:${process.env.HOME}/.local/bin:${process.env.PATH}`,
+  PATH: `${root}/node_modules/.bin:${process.env.HOME}/.npm-global/bin:${process.env.HOME}/.local/bin:${process.env.PATH}`,
   NODE_OPTIONS: `--import=${join(root, 'test/search-offline.mjs')}`,
 };
 for (const name of ['WHYGRAPH_RERANK', 'WHYGRAPH_RERANK_URL', 'OPENROUTER_API_KEY']) delete env[name];
