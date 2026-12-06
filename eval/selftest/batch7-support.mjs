@@ -8,7 +8,7 @@ import {createHash} from 'node:crypto';
 import {dirname,join} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 const root=fileURLToPath(new URL('../../',import.meta.url));
-const env={...process.env,PATH:`${root}/node_modules/.bin:${process.env.HOME}/.opencode/bin:${process.env.HOME}/.npm-global/bin:${process.env.HOME}/.local/share/mise/installs/pnpm/12.11.2:${process.env.HOME}/.local/bin:${process.env.PATH}`,RELATE_TELEMETRY:'0',DO_NOT_TRACK:'1',HF_HUB_OFFLINE:'1',TRANSFORMERS_OFFLINE:'1',GIT_CONFIG_GLOBAL:'/dev/null',GIT_CONFIG_NOSYSTEM:'1',GIT_AUTHOR_NAME:'contract',GIT_AUTHOR_EMAIL:'contract@example.invalid',GIT_COMMITTER_NAME:'contract',GIT_COMMITTER_EMAIL:'contract@example.invalid'};
+const env={...process.env,PATH:`${root}/node_modules/.bin:${process.env.HOME}/.opencode/bin:${process.env.HOME}/.npm-global/bin:${process.env.HOME}/.local/bin:${process.env.PATH}`,RELATE_TELEMETRY:'0',DO_NOT_TRACK:'1',HF_HUB_OFFLINE:'1',TRANSFORMERS_OFFLINE:'1',GIT_CONFIG_GLOBAL:'/dev/null',GIT_CONFIG_NOSYSTEM:'1',GIT_AUTHOR_NAME:'contract',GIT_AUTHOR_EMAIL:'contract@example.invalid',GIT_COMMITTER_NAME:'contract',GIT_COMMITTER_EMAIL:'contract@example.invalid'};
 const read=p=>readFileSync(p,'utf8'),json=p=>JSON.parse(read(p)),hash=v=>createHash('sha256').update(v).digest('hex');
 function write(p,v){mkdirSync(dirname(p),{recursive:true});writeFileSync(p,typeof v==='string'||Buffer.isBuffer(v)?v:JSON.stringify(v,null,2)+'\n');return p;}
 function command(cmd,args=[],options={}){const r=spawnSync(cmd,args,{cwd:root,env,encoding:'utf8',maxBuffer:32*1024*1024,...options});assert.ifError(r.error);return r;}
