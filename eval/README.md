@@ -206,8 +206,8 @@ confinement. The scorer only prints more groups (below); every verdict of batch
   `bend-boundary` as `file:../bend-boundary`, which the clone does not have,
   so `sfw bun install --frozen-lockfile` fails on that package. All three
   conditions get the same uninstalled copy. Agents get Bun 1.3.14 from
-  `~/.bun/bin`, not the 1.4.2 that `mise.toml` pins (`mise` lives in the
-  hidden `~/.local/bin`).
+  `~/.bun/bin`, not the 1.4.2 that memoryd's `mise.toml` pinned at that
+  commit.
 - memoryd has no `CLAUDE.md`; in `graph` and `stub` that file holds only the
   rule section.
 - The `graph` store is built as the README tells a stranger to (`whygraph
